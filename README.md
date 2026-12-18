@@ -56,7 +56,7 @@ PHP released **8.6.1, 8.5.14, 8.4.29, 8.3.38, and 8.2.37** on December 17, 2026,
 ## Installation
 
 ```bash
-git clone https://github.com/Abin-Sec/php2shell-checker.git
+git clone https://github.com/Abin-Sec/PHP2Shell-Security-Checker.git
 cd php2shell-checker
 ```
 
