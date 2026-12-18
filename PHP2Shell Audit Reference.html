@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PHP2Shell Audit Reference</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: single-column document, utilitarian security reference */
+  :root {
+    --bg: #fafafa;
+    --bg-surface: #ffffff;
+    --fg: #1a1a2e;
+    --fg-muted: #5a5a72;
+    --accent: #c62828;
+    --accent-warn: #e65100;
+    --accent-ok: #2e7d32;
+    --accent-info: #1565c0;
+    --border: #e0e0e6;
+    --code-bg: #f0f0f5;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f18;
+      --bg-surface: #1a1a28;
+      --fg: #e0e0ec;
+      --fg-muted: #8888a0;
+      --accent: #ef5350;
+      --accent-warn: #ff9100;
+      --accent-ok: #66bb6a;
+      --accent-info: #42a5f5;
+      --border: #2a2a3c;
+      --code-bg: #14141f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f18;
+    --bg-surface: #1a1a28;
+    --fg: #e0e0ec;
+    --fg-muted: #8888a0;
+    --accent: #ef5350;
+    --accent-warn: #ff9100;
+    --accent-ok: #66bb6a;
+    --accent-info: #42a5f5;
+    --border: #2a2a3c;
+    --code-bg: #14141f;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem;
+  }
+  .container { max-width: 780px; margin: 0 auto; }
+
+  h1 { font-size: 1.75rem; font-weight: 700; margin: 0 0 0.25rem; text-wrap: balance; }
+  h2 { font-size: 1.25rem; font-weight: 600; margin: 2rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--border); }
+  h3 { font-size: 1.05rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+
+  .subtitle { color: var(--fg-muted); font-size: 0.9rem; margin: 0 0 2rem; }
+
+  .badge { display: inline-block; padding: 0.15em 0.55em; border-radius: 4px; font-size: 0.78rem; font-weight: 600; font-family: var(--mono); letter-spacing: 0.02em; vertical-align: middle; }
+  .badge-critical { background: var(--accent); color: #fff; }
+  .badge-warn { background: var(--accent-warn); color: #fff; }
+  .badge-ok { background: var(--accent-ok); color: #fff; }
+  .badge-info { background: var(--accent-info); color: #fff; }
+  .badge-eol { background: var(--fg-muted); color: #fff; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 2px solid var(--border); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-muted); }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+
+  .cve-list { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .cve-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+  .cve-id { font-family: var(--mono); font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+  .cve-desc { color: var(--fg-muted); font-size: 0.85rem; }
+  .cve-cvss { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; }
+
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; line-height: 1.6; margin: 1rem 0; }
+  code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 3px; }
+
+  .callout { border-left: 3px solid var(--accent); background: var(--bg-surface); padding: 0.85rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; font-size: 0.9rem; }
+  .callout-warn { border-left-color: var(--accent-warn); }
+  .callout-info { border-left-color: var(--accent-info); }
+  .callout strong { display: block; margin-bottom: 0.25rem; }
+
+  .exit-codes { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; font-size: 0.9rem; }
+  .exit-code { font-family: var(--mono); font-weight: 600; }
+
+  .footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--fg-muted); font-size: 0.8rem; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.4rem; }
+    .cve-item { flex-direction: column; gap: 0.2rem; }
+  }
+</style>
+
+<div class="container">
+  <h1>PHP2Shell Audit Reference</h1>
+  <p class="subtitle">Security checker for CVE-2026-109618, CVE-2026-109619, and the December 17, 2026 PHP release &middot; Last updated 2026-12-18</p>
+
+  <div class="callout">
+    <strong>What is PHP2Shell?</strong>
+    Two unauthenticated remote code execution flaws in PHP's request handling, disclosed October 21, 2026. An attacker can trigger them before any application code runs. Every PHP SAPI that serves web requests is in scope: PHP-FPM, Apache mod_php, php-cgi, FrankenPHP, and LiteSpeed. Exploitation was observed in the wild.
+  </div>
+
+  <h2>PHP2Shell CVEs <span class="badge badge-critical">CVSS 9.2</span></h2>
+  <ul class="cve-list">
+    <li class="cve-item">
+      <span class="cve-id">CVE-2026-109618</span>
+      <span class="cve-cvss badge badge-critical">9.2</span>
+      <span class="cve-desc">Out-of-memory corruption during request setup &rarr; unauthenticated RCE</span>
+    </li>
+    <li class="cve-item">
+      <span class="cve-id">CVE-2026-109619</span>
+      <span class="cve-cvss badge badge-critical">9.2</span>
+      <span class="cve-desc">Stale global state reuse between requests on the same worker &rarr; unauthenticated RCE</span>
+    </li>
+  </ul>
+
+  <h2>December 17, 2026 — Critical CVEs</h2>
+  <p>PHP released 8.6.1, 8.5.14, 8.4.29, 8.3.38, and 8.2.37 on December 17, fixing 15 security issues (5 critical). These releases include the PHP2Shell patches plus additional hardening.</p>
+  <ul class="cve-list">
+    <li class="cve-item">
+      <span class="cve-id">CVE-2026-151070</span>
+      <span class="cve-cvss badge badge-critical">9.3</span>
+      <span class="cve-desc">MySQLnd: string escaping bypass with gb18030 charset &rarr; SQL injection</span>
+    </li>
+    <li class="cve-item">
+      <span class="cve-id">CVE-2026-128988</span>
+      <span class="cve-cvss badge badge-critical">9.2</span>
+      <span class="cve-desc">Shell escaping bypass with legacy charsets (GBK, Big5, Shift_JIS) &rarr; command injection</span>
+    </li>
+    <li class="cve-item">
+      <span class="cve-id">CVE-2026-150630</span>
+      <span class="cve-cvss badge badge-critical">9.2</span>
+      <span class="cve-desc">Apache mod_php: memory corruption after an included script is aborted</span>
+    </li>
+    <li class="cve-item">
+      <span class="cve-id">CVE-2026-151113</span>
+      <span class="cve-cvss badge badge-critical">9.2</span>
+      <span class="cve-desc">Apache mod_php: use-after-free during internal redirects</span>
+    </li>
+    <li class="cve-item">
+      <span class="cve-id">CVE-2026-150691</span>
+      <span class="cve-cvss badge badge-critical">9.2</span>
+      <span class="cve-desc">OPcache JIT: memory corruption after process termination during compilation</span>
+    </li>
+  </ul>
+
+  <h2>Version Matrix</h2>
+  <div style="overflow-x: auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Branch</th>
+        <th>PHP2Shell Fix</th>
+        <th>Dec 17 Stable</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>8.6</td>
+        <td>N/A (post-fix)</td>
+        <td><code>8.6.1</code></td>
+        <td><span class="badge badge-ok">Active</span></td>
+      </tr>
+      <tr>
+        <td>8.5</td>
+        <td><code>8.5.12</code></td>
+        <td><code>8.5.14</code></td>
+        <td><span class="badge badge-ok">Active</span></td>
+      </tr>
+      <tr>
+        <td>8.4</td>
+        <td><code>8.4.27</code></td>
+        <td><code>8.4.29</code></td>
+        <td><span class="badge badge-ok">Active</span></td>
+      </tr>
+      <tr>
+        <td>8.3</td>
+        <td><code>8.3.36</code></td>
+        <td><code>8.3.38</code></td>
+        <td><span class="badge badge-ok">Active</span></td>
+      </tr>
+      <tr>
+        <td>8.2</td>
+        <td><code>8.2.35</code></td>
+        <td><code>8.2.37</code></td>
+        <td><span class="badge badge-warn">EOL Dec 31</span></td>
+      </tr>
+      <tr>
+        <td>8.1 and older</td>
+        <td colspan="2">No upstream fix</td>
+        <td><span class="badge badge-eol">EOL</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Using the Checker Script</h2>
+  <p>The <code>php2shell_checker.py</code> script requires only Python 3.8+ with no external dependencies.</p>
+
+  <h3>Remote — probe a URL for PHP version via HTTP headers</h3>
+  <pre>python3 php2shell_checker.py --url https://example.com</pre>
+
+  <h3>Local — check the PHP binary on this machine</h3>
+  <pre>python3 php2shell_checker.py --local</pre>
+
+  <h3>Specific binary (e.g. PHP-FPM)</h3>
+  <pre>python3 php2shell_checker.py --local --php-bin /usr/sbin/php-fpm8.3</pre>
+
+  <h3>Direct version check</h3>
+  <pre>python3 php2shell_checker.py --version 8.4.26</pre>
+
+  <h3>JSON output for CI/CD pipelines</h3>
+  <pre>python3 php2shell_checker.py --local --json</pre>
+
+  <h3>Exit Codes</h3>
+  <div class="exit-codes">
+    <span class="exit-code">0</span> <span>OK &mdash; running the latest stable</span>
+    <span class="exit-code">1</span> <span>Vulnerable or outdated &mdash; action required</span>
+    <span class="exit-code">2</span> <span>Could not determine version</span>
+  </div>
+
+  <h2>Script Classification Logic</h2>
+  <div style="overflow-x: auto;">
+  <table>
+    <thead>
+      <tr><th>Status</th><th>Meaning</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge badge-critical">CRITICAL</span></td><td>Vulnerable to PHP2Shell (unauthenticated RCE)</td><td>8.4.26, 8.3.35</td></tr>
+      <tr><td><span class="badge badge-critical">EOL</span></td><td>Branch receives no upstream fixes</td><td>7.4.33, 8.1.30</td></tr>
+      <tr><td><span class="badge badge-warn">WARNING</span></td><td>PHP2Shell patched, missing Dec 17 fixes</td><td>8.4.27, 8.3.37</td></tr>
+      <tr><td><span class="badge badge-ok">OK</span></td><td>Running December 17 stable or newer</td><td>8.4.29, 8.6.1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Interim Mitigations</h2>
+  <div class="callout callout-warn">
+    <strong>If you cannot patch immediately:</strong>
+    These reduce exposure but do not make the installation safe. Patching is the only complete fix.
+  </div>
+  <ul>
+    <li>Set <code>session.upload_progress.enabled=0</code> in <code>php.ini</code> and restart all PHP workers</li>
+    <li>Set <code>memory_limit</code> via <code>php_admin_value</code> and enforce a low <code>post_max_size</code></li>
+    <li>Enforce request size, field, part, and header limits at the reverse proxy</li>
+    <li>On PHP 8.5, set <code>fatal_error_backtraces=0</code></li>
+    <li>Block <code>multipart/form-data</code> POSTs at the proxy if the app does not use file uploads</li>
+  </ul>
+
+  <h2>Compromise Indicators</h2>
+  <ul>
+    <li>Unusual multipart requests followed by memory-limit errors or repeated HTTP 500s</li>
+    <li>Oversized or malformed <code>PHPSESSID</code> cookies</li>
+    <li>Web shells or unexpected files in web-accessible directories</li>
+    <li>New admin users or modified PHP files</li>
+    <li>Unexpected child processes from PHP or the web server</li>
+    <li>Odd outbound connections from the server</li>
+  </ul>
+
+  <div class="callout callout-info">
+    <strong>After patching:</strong>
+    Restart PHP-FPM workers and rebuild container images that bundle PHP. The <code>php -v</code> command shows the CLI binary only &mdash; verify the actual serving runtime (FPM, mod_php) separately. Rotate database credentials and API keys if compromise is suspected.
+  </div>
+
+  <div class="footer">
+    Sources: <a href="https://www.aikido.dev/blog/critical-vulnerabilities-in-php-php2shell" target="_blank">Aikido &mdash; PHP2Shell</a> &middot; <a href="https://www.aikido.dev/blog/php-security-release-17-december-2026" target="_blank">Aikido &mdash; Dec 17 Release</a> &middot; <a href="https://www.php.net/archive/2026.php" target="_blank">php.net advisories</a>
+  </div>
+</div>
+
+</body></html>
